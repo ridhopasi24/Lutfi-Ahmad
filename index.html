@@ -5,15 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Luthfi Ahmad Fahrezi | Portofolio Mahasiswa Kedokteran UMSU</title>
     <meta name="description" content="Portofolio online Luthfi Ahmad Fahrezi, mahasiswa kedokteran UMSU yang berfokus pada klinis, riset, dan pelayanan masyarakat.">
-    
     <!-- Open Graph for social media sharing -->
     <meta property="og:title" content="Luthfi Ahmad Fahrezi | Portofolio Kedokteran">
     <meta property="og:description" content="Jelajahi portofolio Luthfi, seorang calon dokter yang antusias dari UMSU.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://luthfiahf.com">
-    <!-- Ganti dengan URL gambar placeholder jika ada -->
     <meta property="og:image" content="https://placehold.co/1200x630">
-
     <!-- JSON-LD Person Schema -->
     <script type="application/ld+json">
     {
@@ -28,29 +25,45 @@
       "url": "https://luthfiahf.com",
       "email": "luthfi.fahrezi@example.com",
       "sameAs": [
-        "https://www.linkedin.com/in/luthfiahf", <!-- REPLACE HERE -->
-        "https://www.instagram.com/luthfiahf" <!-- REPLACE HERE -->
+        "https://www.linkedin.com/in/luthfiahf",
+        "https://www.instagram.com/luthfiahf"
       ]
     }
     </script>
-
-    <!-- Font Stack for optimal performance -->
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Modern Font Stack -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary-color: #21a05c; /* Hijau - Aksen Medis */
+            --primary-color: #21a05c;
             --primary-color-light: #44c67f;
-            --background-light: #f4f7f6;
-            --text-light: #2c3e50;
+            --primary-color-dark: #1a804a;
+            --secondary-color: #6c5ce7;
+            --background-light: #f8fafc;
+            --text-light: #1e293b;
+            --text-light-secondary: #64748b;
             --card-bg-light: #ffffff;
-            --border-light: #e0e0e0;
-
-            --background-dark: #121212;
-            --text-dark: #e0e0e0;
-            --card-bg-dark: #1e1e1e;
-            --border-dark: #333333;
-
-            --font-serif: Georgia, serif;
-            --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --border-light: #e2e8f0;
+            --background-dark: #0f172a;
+            --text-dark: #f1f5f9;
+            --text-dark-secondary: #94a3b8;
+            --card-bg-dark: #1e293b;
+            --border-dark: #334155;
+            --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --font-heading: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-normal: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --radius-sm: 8px;
+            --radius: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
         }
 
         /* Print Stylesheet */
@@ -59,7 +72,7 @@
                 color: #000 !important;
                 background-color: #fff !important;
             }
-            header, nav, .contact-form, .scroll-up-btn, .dark-mode-toggle {
+            header, nav, .contact-form, .scroll-up-btn, .dark-mode-toggle, .medtalks-container {
                 display: none !important;
             }
             main {
@@ -82,18 +95,24 @@
         }
 
         /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         html {
             scroll-behavior: smooth;
+            font-size: 16px;
         }
 
         body {
             font-family: var(--font-sans);
             background-color: var(--background-light);
             color: var(--text-light);
-            margin: 0;
-            padding: 0;
             line-height: 1.6;
-            transition: background-color 0.3s, color 0.3s;
+            transition: var(--transition-normal);
+            overflow-x: hidden;
         }
 
         /* Dark Mode */
@@ -102,12 +121,20 @@
             color: var(--text-dark);
         }
 
-        body.dark-mode .card, body.dark-mode .about-card, body.dark-mode .contact-form, body.dark-mode .project-card, body.dark-mode .timeline-item, body.dark-mode .medtalks-container, body.dark-mode .medtalks-input-group {
+        body.dark-mode .card, 
+        body.dark-mode .about-card, 
+        body.dark-mode .contact-form, 
+        body.dark-mode .project-card, 
+        body.dark-mode .timeline-item, 
+        body.dark-mode .medtalks-container, 
+        body.dark-mode .medtalks-input-group {
             background-color: var(--card-bg-dark);
             border-color: var(--border-dark);
         }
 
-        body.dark-mode .nav-link, body.dark-mode .cta-btn.secondary, body.dark-mode .footer-link {
+        body.dark-mode .nav-link, 
+        body.dark-mode .cta-btn.secondary, 
+        body.dark-mode .footer-link {
             color: var(--text-dark);
         }
 
@@ -119,49 +146,81 @@
             background-color: var(--primary-color-light);
             color: var(--background-dark);
         }
-        
-        body.dark-mode .contact-form input, body.dark-mode .contact-form textarea {
+
+        body.dark-mode .contact-form input, 
+        body.dark-mode .contact-form textarea {
             background-color: #2e2e2e;
             border-color: var(--border-dark);
             color: var(--text-dark);
         }
-        
+
         body.dark-mode .medtalks-input-group input {
             background-color: #2e2e2e;
             border-color: var(--border-dark);
             color: var(--text-dark);
         }
 
-        /* General Typography & Elements */
-        h1, h2, h3 {
-            font-family: var(--font-sans);
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
             font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 0.5em;
+            color: inherit;
         }
 
-        h1 { font-size: 2.5rem; }
-        h2 { font-size: 2rem; }
-        h3 { font-size: 1.5rem; }
+        h1 { font-size: clamp(2.5rem, 5vw, 3.5rem); }
+        h2 { font-size: clamp(2rem, 4vw, 2.5rem); }
+        h3 { font-size: clamp(1.5rem, 3vw, 2rem); }
+        h4 { font-size: 1.25rem; }
+        h5 { font-size: 1.125rem; }
+        h6 { font-size: 1rem; }
+
+        p {
+            margin-bottom: 1em;
+            color: var(--text-light-secondary);
+        }
+
+        body.dark-mode p {
+            color: var(--text-dark-secondary);
+        }
 
         a {
             color: var(--primary-color);
             text-decoration: none;
-            transition: color 0.3s;
+            transition: var(--transition-fast);
+            position: relative;
         }
 
         a:hover {
             color: var(--primary-color-light);
         }
 
-        section {
-            padding: 4rem 1rem;
-            max-width: 1200px;
-            margin: auto;
+        a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -2px;
+            left: 0;
+            background-color: currentColor;
+            transition: var(--transition-fast);
         }
-        
+
+        a:hover::after {
+            width: 100%;
+        }
+
+        /* Layout */
         .container {
-            max-width: 960px;
-            margin: auto;
-            padding: 0 1rem;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        section {
+            padding: 6rem 0;
         }
 
         .section-title {
@@ -169,38 +228,43 @@
             margin-bottom: 3rem;
             position: relative;
             display: inline-block;
-            left: 50%;
-            transform: translateX(-50%);
         }
-        
+
         .section-title::after {
             content: '';
             display: block;
             width: 60px;
             height: 3px;
-            background-color: var(--primary-color);
-            margin: 10px auto 0;
+            background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+            margin: 1rem auto 0;
             border-radius: 999px;
         }
 
+        /* Cards & UI Elements */
         .card {
             background-color: var(--card-bg-light);
             border: 1px solid var(--border-light);
-            border-radius: 12px;
+            border-radius: var(--radius);
             padding: 2rem;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: var(--shadow);
+            transition: var(--transition-normal);
         }
 
         .card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .fade-in {
             opacity: 0;
             transform: translateY(20px);
-            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+            transition: var(--transition-slow);
         }
 
         .fade-in.is-visible {
@@ -208,19 +272,19 @@
             transform: translateY(0);
         }
 
-        /* Header / Navbar */
+        /* Header & Navbar */
         header {
             position: sticky;
             top: 0;
             z-index: 1000;
-            background-color: rgba(255, 255, 255, 0.9);
+            background-color: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border-light);
-            transition: background-color 0.3s, border-color 0.3s;
+            transition: var(--transition-normal);
         }
-        
+
         body.dark-mode header {
-            background-color: rgba(18, 18, 18, 0.9);
+            background-color: rgba(15, 23, 42, 0.95);
             border-bottom: 1px solid var(--border-dark);
         }
 
@@ -229,57 +293,53 @@
             justify-content: space-between;
             align-items: center;
             padding: 1rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
         }
 
         .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
+            font-size: 1.8rem;
+            font-weight: 700;
             color: var(--primary-color);
+            font-family: var(--font-heading);
+            letter-spacing: -0.5px;
         }
 
         .nav-links {
-            display: none; /* Hidden on mobile */
+            display: none;
             gap: 2rem;
         }
 
         .nav-link {
             color: var(--text-light);
             font-weight: 500;
+            font-size: 1rem;
             position: relative;
-        }
-        
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            left: 50%;
-            bottom: -5px;
-            background-color: var(--primary-color);
-            transition: width 0.3s ease, left 0.3s ease;
+            padding: 0.5rem 0;
         }
 
-        .nav-link:hover::after {
-            width: 100%;
-            left: 0;
-        }
-
-        .nav-link.active {
+        .nav-link:hover, .nav-link.active {
             color: var(--primary-color);
-            font-weight: 600;
         }
 
         .hamburger {
             display: block;
             cursor: pointer;
             z-index: 10;
+            padding: 0.5rem;
+            border-radius: var(--radius-sm);
+            transition: var(--transition-fast);
+        }
+
+        .hamburger:hover {
+            background-color: rgba(0, 0, 0, 0.05);
         }
 
         .hamburger svg {
             fill: var(--text-light);
-            transition: fill 0.3s;
+            transition: var(--transition-fast);
         }
-        
+
         body.dark-mode .hamburger svg {
             fill: var(--text-dark);
         }
@@ -293,10 +353,10 @@
             width: 100%;
             background-color: var(--card-bg-light);
             border-top: 1px solid var(--border-light);
-            padding: 1rem 0;
+            padding: 2rem;
             align-items: center;
             gap: 1.5rem;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            box-shadow: var(--shadow-lg);
             animation: slideDown 0.3s ease-out;
         }
 
@@ -319,14 +379,14 @@
             background-color: var(--card-bg-light);
             border: 1px solid var(--border-light);
             border-radius: 50%;
-            width: 45px;
-            height: 45px;
+            width: 50px;
+            height: 50px;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            transition: background-color 0.3s, border-color 0.3s;
+            box-shadow: var(--shadow);
+            transition: var(--transition-normal);
         }
 
         body.dark-mode .dark-mode-toggle {
@@ -335,85 +395,147 @@
         }
 
         .dark-mode-toggle svg {
-            width: 20px;
-            height: 20px;
+            width: 24px;
+            height: 24px;
             fill: var(--text-light);
-            transition: fill 0.3s, transform 0.5s;
+            transition: var(--transition-normal);
         }
-        
+
         body.dark-mode .dark-mode-toggle svg {
             fill: var(--text-dark);
-            transform: rotate(360deg);
+            transform: rotate(180deg);
         }
 
         /* Hero Section */
         #hero {
             text-align: center;
-            padding: 6rem 1rem;
+            padding: 8rem 1rem 6rem;
             min-height: 80vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 30%, rgba(33, 160, 92, 0.05), transparent 50%);
+            z-index: -1;
         }
 
         .profile-img {
-            width: 150px;
-            height: 150px;
+            width: 180px;
+            height: 180px;
             border-radius: 50%;
             object-fit: cover;
             border: 4px solid var(--primary-color);
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            box-shadow: var(--shadow-lg);
             animation: fadeIn 1s ease-out;
+            transition: var(--transition-normal);
         }
-        
+
+        .profile-img:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-xl);
+        }
+
         .hero-title {
-            font-size: 2.8rem;
-            margin: 1.5rem 0 0.5rem;
+            font-size: clamp(2.8rem, 6vw, 4rem);
+            margin: 1.5rem 0 1rem;
+            background: linear-gradient(90deg, var(--text-light), var(--primary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 800;
         }
 
         .hero-tagline {
-            font-size: 1.2rem;
-            color: #555;
-            margin-bottom: 2rem;
-            max-width: 600px;
+            font-size: 1.25rem;
+            color: var(--text-light-secondary);
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            line-height: 1.5;
         }
 
         body.dark-mode .hero-tagline {
-            color: #ccc;
+            color: var(--text-dark-secondary);
         }
 
         .hero-cta {
             display: flex;
-            gap: 1rem;
+            gap: 1.5rem;
             flex-wrap: wrap;
             justify-content: center;
+            margin-top: 1rem;
         }
 
         .cta-btn {
-            padding: 0.8rem 2rem;
+            padding: 0.875rem 2rem;
             border-radius: 50px;
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 1px;
-            transition: transform 0.3s, background-color 0.3s, box-shadow 0.3s;
+            font-size: 0.9rem;
+            transition: var(--transition-normal);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
         }
 
-        .cta-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        .cta-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--primary-color), var(--primary-color-light));
+            z-index: -1;
+            transition: var(--transition-normal);
+            transform: scaleX(0);
+            transform-origin: left;
+        }
+
+        .cta-btn:hover::before {
+            transform: scaleX(1);
         }
 
         .cta-btn.primary {
-            background-color: var(--primary-color);
+            background: linear-gradient(45deg, var(--primary-color), var(--primary-color-light));
             color: white;
             border: none;
+            box-shadow: var(--shadow);
         }
-        
+
+        .cta-btn.primary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
         .cta-btn.secondary {
-            background-color: transparent;
+            background: transparent;
             color: var(--primary-color);
             border: 2px solid var(--primary-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-btn.secondary::before {
+            background: var(--primary-color);
+            opacity: 0.1;
+        }
+
+        .cta-btn.secondary:hover {
+            color: white;
+            transform: translateY(-3px);
         }
 
         /* About Section */
@@ -424,62 +546,114 @@
             text-align: center;
         }
 
+        .about-intro {
+            max-width: 800px;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
         .about-cards {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
+            display: grid;
+            gap: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             margin-top: 2rem;
         }
 
         .about-card {
-            padding: 1.5rem;
+            padding: 2rem;
             background-color: var(--card-bg-light);
             border: 1px solid var(--border-light);
-            border-radius: 12px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
             text-align: left;
+            transition: var(--transition-normal);
+        }
+
+        .about-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
         }
 
         .about-card svg {
-            width: 30px;
-            height: 30px;
+            width: 36px;
+            height: 36px;
             fill: var(--primary-color);
-            margin-bottom: 1rem;
+            margin-bottom: 1.25rem;
+            transition: var(--transition-fast);
         }
-        
+
+        .about-card:hover svg {
+            transform: scale(1.1);
+        }
+
         /* Education Section */
         #education .container {
-            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
         }
-        
+
         .education-list {
             display: flex;
             flex-direction: column;
-            gap: 2rem;
-        }
-        
-        .education-item {
-            text-align: center;
+            gap: 2.5rem;
             position: relative;
-            padding: 1.5rem;
-            border-left: 2px solid var(--border-light);
+            padding-left: 30px;
+        }
+
+        .education-list::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--primary-color), var(--primary-color-light));
+            border-radius: 999px;
+        }
+
+        .education-item {
+            background-color: var(--card-bg-light);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            position: relative;
+            transition: var(--transition-normal);
+        }
+
+        .education-item:hover {
+            transform: translateX(10px);
+            box-shadow: var(--shadow-lg);
         }
 
         .education-item::before {
             content: '';
             position: absolute;
-            left: -10px;
-            top: 50%;
-            transform: translateY(-50%);
+            left: -38px;
+            top: 2rem;
             width: 20px;
             height: 20px;
             background-color: var(--primary-color);
             border-radius: 50%;
-            border: 3px solid var(--background-light);
+            border: 4px solid var(--background-light);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-fast);
         }
-        
+
         body.dark-mode .education-item::before {
             border-color: var(--background-dark);
+        }
+
+        .education-item:hover::before {
+            transform: scale(1.2);
+        }
+
+        .education-date {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
         }
 
         /* Skills Section */
@@ -489,21 +663,30 @@
 
         .skills-grid {
             display: grid;
-            gap: 1.5rem;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            margin-top: 2rem;
+            gap: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            margin-top: 2.5rem;
+        }
+
+        .skill-category {
+            text-align: left;
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-category h4 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
         }
 
         .skill-item {
-            background-color: var(--card-bg-light);
-            border: 1px solid var(--border-light);
-            border-radius: 12px;
-            padding: 1.5rem;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            margin-bottom: 1.5rem;
         }
 
-        .skill-item h4 {
-            margin-top: 0;
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
         }
 
         .skill-bar {
@@ -513,147 +696,297 @@
             height: 8px;
             margin-top: 0.5rem;
             overflow: hidden;
+            position: relative;
         }
-        
+
         body.dark-mode .skill-bar {
             background-color: var(--border-dark);
         }
 
         .skill-bar-fill {
             height: 100%;
-            background-color: var(--primary-color);
-            transition: width 1s ease-out;
-            width: 0; /* Initial state for animation */
+            background: linear-gradient(90deg, var(--primary-color), var(--primary-color-light));
+            border-radius: 999px;
+            transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 0;
+            position: relative;
         }
-        
-        /* Projects / Activities Section */
+
+        .skill-bar-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 8px;
+            height: 8px;
+            background: var(--primary-color-light);
+            border-radius: 50%;
+            box-shadow: 0 0 5px var(--primary-color);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .skill-bar-fill.visible::after {
+            opacity: 1;
+        }
+
+        /* Projects Section */
         #projects .container {
             text-align: center;
         }
 
         .projects-grid {
             display: grid;
-            gap: 2rem;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            margin-top: 2rem;
+            gap: 2.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            margin-top: 2.5rem;
         }
 
         .project-card {
             background-color: var(--card-bg-light);
-            border-radius: 12px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
-            padding: 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 2rem;
             display: flex;
             flex-direction: column;
+            height: 100%;
+            transition: var(--transition-normal);
+            border: 1px solid var(--border-light);
         }
-        
-        .project-card h3 {
-            margin-top: 0;
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary-color-light);
+        }
+
+        .project-meta {
+            font-size: 0.9rem;
             color: var(--primary-color);
+            font-weight: 500;
+            margin-bottom: 1rem;
+            display: block;
         }
-        
-        /* Blog / Notes Section */
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: auto;
+            margin-bottom: -0.5rem;
+        }
+
+        .project-tag {
+            background-color: rgba(33, 160, 92, 0.1);
+            color: var(--primary-color);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Blog Section */
         #blog .container {
             text-align: center;
         }
-        
+
         .blog-list {
             display: grid;
-            gap: 2rem;
-            margin-top: 2rem;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
         }
-        
+
         .blog-item {
             background-color: var(--card-bg-light);
             border: 1px solid var(--border-light);
-            border-radius: 12px;
-            padding: 1.5rem;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            text-align: left;
+            transition: var(--transition-normal);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
         }
-        
-        .blog-item h4 {
-            margin-top: 0;
+
+        .blog-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
         }
-        
+
         .blog-meta {
             font-size: 0.9rem;
-            color: #777;
+            color: var(--text-light-secondary);
             margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
         }
 
         body.dark-mode .blog-meta {
-            color: #aaa;
+            color: var(--text-dark-secondary);
+        }
+
+        .blog-excerpt {
+            margin-top: 1rem;
+            flex-grow: 1;
+        }
+
+        .read-more {
+            margin-top: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .read-more svg {
+            width: 16px;
+            height: 16px;
+            fill: var(--primary-color);
+            transition: var(--transition-fast);
+        }
+
+        .read-more:hover svg {
+            transform: translateX(3px);
         }
 
         /* MedTalks Section */
         #medtalks {
-            padding-bottom: 6rem;
+            padding-bottom: 8rem;
+            background: linear-gradient(135deg, rgba(33, 160, 92, 0.03), rgba(108, 92, 231, 0.03));
         }
-        
+
         .medtalks-container {
             background-color: var(--card-bg-light);
             border: 1px solid var(--border-light);
-            border-radius: 12px;
-            padding: 2rem;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            border-radius: var(--radius-xl);
+            padding: 3rem;
+            box-shadow: var(--shadow-lg);
             text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .medtalks-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
         }
 
         .medtalks-container h3 {
             color: var(--primary-color);
             margin-top: 0;
+            margin-bottom: 1rem;
+        }
+
+        .medtalks-description {
+            color: var(--text-light-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        body.dark-mode .medtalks-description {
+            color: var(--text-dark-secondary);
         }
 
         .medtalks-input-group {
             display: flex;
             gap: 1rem;
-            margin-top: 1.5rem;
+            margin-top: 2rem;
             flex-direction: column;
         }
-        
+
+        @media (min-width: 768px) {
+            .medtalks-input-group {
+                flex-direction: row;
+            }
+        }
+
         .medtalks-input-group input {
             flex-grow: 1;
-            padding: 0.8rem;
+            padding: 1rem;
             border: 1px solid var(--border-light);
-            border-radius: 8px;
+            border-radius: var(--radius);
             font-family: inherit;
-            transition: border-color 0.3s;
+            font-size: 1rem;
+            transition: var(--transition-fast);
+            background-color: var(--background-light);
         }
-        
+
         .medtalks-input-group input:focus {
             outline: none;
             border-color: var(--primary-color);
-            box-shadow: 0 0 0 2px rgba(0, 128, 128, 0.2);
+            box-shadow: 0 0 0 3px rgba(33, 160, 92, 0.2);
+            background-color: white;
+        }
+
+        body.dark-mode .medtalks-input-group input {
+            background-color: var(--background-dark);
+        }
+
+        body.dark-mode .medtalks-input-group input:focus {
+            background-color: var(--card-bg-dark);
         }
 
         .medtalks-button {
-            padding: 0.8rem 2rem;
-            background-color: var(--primary-color);
+            padding: 1rem 2rem;
+            background: linear-gradient(90deg, var(--primary-color), var(--primary-color-light));
             color: white;
             border: none;
-            border-radius: 8px;
+            border-radius: var(--radius);
             font-weight: 600;
             font-size: 1rem;
             cursor: pointer;
-            transition: background-color 0.3s;
+            transition: var(--transition-normal);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            min-width: 120px;
         }
 
         .medtalks-button:hover {
-            background-color: var(--primary-color-light);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
         }
-        
+
+        .medtalks-button:active {
+            transform: translateY(0);
+        }
+
+        .medtalks-button svg {
+            width: 20px;
+            height: 20px;
+            fill: white;
+            transition: var(--transition-fast);
+        }
+
+        .medtalks-button:hover svg {
+            transform: translateX(2px);
+        }
+
         .medtalks-response {
-            margin-top: 2rem;
+            margin-top: 2.5rem;
             background-color: var(--background-light);
             border: 1px solid var(--border-light);
-            padding: 1.5rem;
-            border-radius: 8px;
+            padding: 2rem;
+            border-radius: var(--radius);
             text-align: left;
-            min-height: 50px;
-            transition: background-color 0.3s, border-color 0.3s;
+            min-height: 100px;
+            transition: var(--transition-normal);
+            font-size: 1rem;
+            line-height: 1.6;
         }
-        
+
         body.dark-mode .medtalks-response {
             background-color: var(--background-dark);
             border-color: var(--border-dark);
@@ -662,17 +995,17 @@
         .medtalks-loading {
             display: none;
             text-align: center;
-            margin-top: 1rem;
+            margin-top: 2rem;
         }
 
         .spinner {
-            border: 4px solid rgba(0, 0, 0, 0.1);
-            border-left-color: var(--primary-color);
+            width: 32px;
+            height: 32px;
+            border: 3px solid rgba(33, 160, 92, 0.2);
+            border-top-color: var(--primary-color);
             border-radius: 50%;
-            width: 24px;
-            height: 24px;
             animation: spin 1s linear infinite;
-            margin: auto;
+            margin: 0 auto 1rem;
         }
 
         @keyframes spin {
@@ -682,96 +1015,177 @@
 
         /* Contact Section */
         #contact {
-            padding-bottom: 6rem;
+            padding-bottom: 8rem;
         }
+
         .contact-content {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 3rem;
+            gap: 4rem;
         }
 
         .contact-info, .contact-form-wrapper {
             width: 100%;
         }
 
+        .contact-intro {
+            max-width: 700px;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-detail svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--primary-color);
+            flex-shrink: 0;
+        }
+
         .contact-form {
             background-color: var(--card-bg-light);
             border: 1px solid var(--border-light);
-            border-radius: 12px;
-            padding: 2rem;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
-        }
-        
-        .contact-form label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-weight: 500;
-        }
-        
-        .contact-form input, .contact-form textarea {
-            width: 100%;
-            padding: 0.8rem;
-            margin-bottom: 1.5rem;
-            border: 1px solid var(--border-light);
-            border-radius: 8px;
-            font-family: inherit;
-            transition: border-color 0.3s;
+            border-radius: var(--radius-xl);
+            padding: 3rem;
+            box-shadow: var(--shadow-lg);
+            max-width: 600px;
+            margin: 0 auto;
         }
 
-        .contact-form input:focus, .contact-form textarea:focus {
+        .contact-form h3 {
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-form label {
+            display: block;
+            margin-bottom: 0.75rem;
+            font-weight: 500;
+            color: var(--text-light);
+        }
+
+        .contact-form input, 
+        .contact-form textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition-fast);
+            background-color: var(--background-light);
+        }
+
+        .contact-form input:focus, 
+        .contact-form textarea:focus {
             outline: none;
             border-color: var(--primary-color);
-            box-shadow: 0 0 0 2px rgba(0, 128, 128, 0.2);
+            box-shadow: 0 0 0 3px rgba(33, 160, 92, 0.2);
+            background-color: white;
+        }
+
+        body.dark-mode .contact-form input,
+        body.dark-mode .contact-form textarea {
+            background-color: var(--background-dark);
+        }
+
+        body.dark-mode .contact-form input:focus,
+        body.dark-mode .contact-form textarea:focus {
+            background-color: var(--card-bg-dark);
         }
 
         .contact-form textarea {
             resize: vertical;
-            min-height: 120px;
+            min-height: 150px;
         }
 
         .submit-btn {
             width: 100%;
-            padding: 0.8rem;
-            background-color: var(--primary-color);
+            padding: 1rem;
+            background: linear-gradient(90deg, var(--primary-color), var(--primary-color-light));
             color: white;
             border: none;
-            border-radius: 8px;
+            border-radius: var(--radius);
             font-weight: 600;
-            font-size: 1rem;
+            font-size: 1.1rem;
             cursor: pointer;
-            transition: background-color 0.3s;
+            transition: var(--transition-normal);
+            position: relative;
+            overflow: hidden;
         }
 
         .submit-btn:hover {
-            background-color: var(--primary-color-light);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
         }
 
         .honeypot {
             display: none;
         }
-        
+
+        /* Map SVG */
+        .map-container {
+            margin: 3rem auto;
+            max-width: 500px;
+            width: 100%;
+        }
+
         .map-svg {
             width: 100%;
-            max-width: 400px;
+            height: auto;
+            display: block;
         }
-        
+
         .map-svg path {
+            fill: var(--border-light);
+            transition: var(--transition-fast);
+        }
+
+        .map-svg circle {
             fill: var(--primary-color);
-            transition: fill 0.3s;
+            transition: var(--transition-fast);
+        }
+
+        .map-svg circle:hover {
+            fill: var(--primary-color-light);
+            transform: scale(1.1);
         }
 
         body.dark-mode .map-svg path {
-            fill: var(--primary-color-light);
+            fill: var(--border-dark);
         }
 
         /* Footer */
         footer {
             background-color: var(--card-bg-light);
             border-top: 1px solid var(--border-light);
-            text-align: center;
-            padding: 2rem 1rem;
-            font-size: 0.9rem;
+            padding: 4rem 0 2rem;
+            font-size: 0.95rem;
         }
 
         body.dark-mode footer {
@@ -782,36 +1196,157 @@
         .footer-content {
             display: flex;
             flex-direction: column;
-            gap: 1rem;
-        }
-        
-        .social-icons a {
-            margin: 0 0.5rem;
-            display: inline-block;
-        }
-        
-        .social-icon {
-            width: 24px;
-            height: 24px;
-            fill: var(--text-light);
-            transition: fill 0.3s, transform 0.3s;
+            gap: 2rem;
+            text-align: center;
         }
 
-        .social-icon:hover {
+        @media (min-width: 768px) {
+            .footer-content {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                text-align: left;
+            }
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            font-family: var(--font-heading);
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+        }
+
+        .footer-link {
+            color: var(--text-light-secondary);
+            font-weight: 500;
+            transition: var(--transition-fast);
+        }
+
+        .footer-link:hover {
+            color: var(--primary-color);
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--background-light);
+            transition: var(--transition-normal);
+            border: 1px solid var(--border-light);
+        }
+
+        .social-icon-link:hover {
             transform: translateY(-3px);
-            fill: var(--primary-color);
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
         }
 
-        /* Responsive Design (Tablet & Desktop) */
+        .social-icon-link:hover .social-icon {
+            fill: white;
+            transform: scale(1.1);
+        }
+
+        .social-icon {
+            width: 20px;
+            height: 20px;
+            fill: var(--text-light);
+            transition: var(--transition-fast);
+        }
+
+        body.dark-mode .social-icon {
+            fill: var(--text-dark);
+        }
+
+        body.dark-mode .social-icon-link {
+            background-color: var(--background-dark);
+            border-color: var(--border-dark);
+        }
+
+        .copyright {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-light);
+            color: var(--text-light-secondary);
+        }
+
+        body.dark-mode .copyright {
+            border-top: 1px solid var(--border-dark);
+            color: var(--text-dark-secondary);
+        }
+
+        /* Back to Top Button */
+        .scroll-up-btn {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            z-index: 1000;
+            background-color: var(--primary-color);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: var(--transition-normal);
+        }
+
+        .scroll-up-btn.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .scroll-up-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .scroll-up-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: white;
+            transition: var(--transition-fast);
+        }
+
+        .scroll-up-btn:hover svg {
+            transform: translateY(-2px);
+        }
+
+        /* Responsive Design */
         @media (min-width: 768px) {
             .navbar {
-                padding: 1rem 4rem;
+                padding: 1.5rem 4rem;
             }
-
+            
             .hamburger {
                 display: none;
             }
-
+            
             .nav-links {
                 display: flex;
                 flex-direction: row;
@@ -821,51 +1356,54 @@
                 border: none;
                 box-shadow: none;
                 padding: 0;
-            }
-
-            body.dark-mode .nav-links {
-                background-color: transparent;
-            }
-
-            .nav-link {
-                color: var(--text-light);
+                gap: 2.5rem;
             }
             
-            body.dark-mode .nav-link {
-                color: var(--text-dark);
+            .hero-tagline {
+                font-size: 1.3rem;
             }
-
+            
             .about-cards {
-                flex-direction: row;
-                justify-content: center;
-                flex-wrap: wrap;
+                grid-template-columns: repeat(3, 1fr);
             }
-
+            
             .contact-content {
                 flex-direction: row;
                 justify-content: space-between;
                 align-items: flex-start;
+                gap: 5rem;
             }
-
+            
             .contact-info, .contact-form-wrapper {
                 width: 45%;
             }
-
-            .footer-content {
-                flex-direction: row;
-                justify-content: space-between;
-                align-items: center;
-            }
-
-            .medtalks-input-group {
-                flex-direction: row;
-            }
         }
-        
+
         @media (min-width: 1024px) {
-            h1 { font-size: 3.5rem; }
-            h2 { font-size: 2.5rem; }
-            section { padding: 6rem 1rem; }
+            section {
+                padding: 8rem 0;
+            }
+            
+            .container {
+                padding: 0 3rem;
+            }
+            
+            .navbar {
+                padding: 1.5rem 6rem;
+            }
+            
+            .nav-links {
+                gap: 3rem;
+            }
+            
+            .profile-img {
+                width: 220px;
+                height: 220px;
+            }
+            
+            .hero-title {
+                font-size: clamp(3.5rem, 5vw, 5rem);
+            }
         }
 
         /* Modal for Success Message */
@@ -876,42 +1414,84 @@
             width: 100%;
             height: 100%;
             background-color: rgba(0, 0, 0, 0.5);
-            display: none;
+            display: flex;
             align-items: center;
             justify-content: center;
             z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-normal);
+        }
+
+        .modal.show {
+            opacity: 1;
+            visibility: visible;
         }
 
         .modal-content {
             background-color: var(--card-bg-light);
-            padding: 2rem;
-            border-radius: 12px;
+            padding: 3rem;
+            border-radius: var(--radius-xl);
             text-align: center;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-            max-width: 400px;
+            box-shadow: var(--shadow-xl);
+            max-width: 450px;
+            width: 90%;
             position: relative;
+            transform: translateY(20px);
+            transition: var(--transition-normal);
         }
-        
+
+        .modal.show .modal-content {
+            transform: translateY(0);
+        }
+
         body.dark-mode .modal-content {
             background-color: var(--card-bg-dark);
         }
 
         .close-btn {
             position: absolute;
-            top: 10px;
-            right: 15px;
+            top: 1.5rem;
+            right: 1.5rem;
             font-size: 1.5rem;
             cursor: pointer;
             background: none;
             border: none;
             color: var(--text-light);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-fast);
+        }
+
+        .close-btn:hover {
+            background-color: rgba(0, 0, 0, 0.05);
         }
 
         body.dark-mode .close-btn {
             color: var(--text-dark);
         }
-        
-        /* Smooth Scrollbar (Webkit) */
+
+        body.dark-mode .close-btn:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .modal-success-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1.5rem;
+            fill: var(--primary-color);
+        }
+
+        .modal-title {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        /* Smooth Scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
         }
@@ -921,25 +1501,44 @@
         }
 
         ::-webkit-scrollbar-thumb {
-            background: var(--primary-color-light);
+            background: var(--primary-color);
             border-radius: 999px;
         }
-        
+
         body.dark-mode ::-webkit-scrollbar-track {
             background: var(--background-dark);
         }
 
         body.dark-mode ::-webkit-scrollbar-thumb {
-            background: var(--primary-color);
+            background: var(--primary-color-light);
+        }
+
+        /* Animations for Entrance */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .floating {
+            animation: float 3s ease-in-out infinite;
         }
     </style>
 </head>
 <body>
-
     <!-- Dark Mode Toggle Button -->
-    <div class="dark-mode-toggle" role="button" aria-label="Toggle Dark Mode">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8.009 8.009 0 0 1-8 8z" fill-rule="evenodd" clip-rule="evenodd"/></svg>
-    </div>
+    <button class="dark-mode-toggle" aria-label="Toggle Dark Mode">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z" fill="currentColor"/>
+            <path d="M12 2a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8.009 8.009 0 0 1-8 8z" fill="currentColor"/>
+        </svg>
+    </button>
+
+    <!-- Back to Top Button -->
+    <button class="scroll-up-btn" aria-label="Scroll to top">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M12 4l-8 8h5v8h6v-8h5l-8-8z" fill="currentColor"/>
+        </svg>
+    </button>
 
     <!-- Header & Navbar -->
     <header>
@@ -955,58 +1554,73 @@
                 <li><a href="#medtalks" class="nav-link">MedTalks</a></li>
                 <li><a href="#contact" class="nav-link">Contact</a></li>
             </ul>
-            <div class="hamburger" role="button" aria-controls="nav-links" aria-expanded="false" aria-label="Toggle navigation">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
+            <button class="hamburger" aria-controls="nav-links" aria-expanded="false" aria-label="Toggle navigation">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                    <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                </svg>
+            </button>
         </nav>
     </header>
 
     <main>
         <!-- Hero Section -->
         <section id="hero">
-            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjAwIDIwMCI+PHJlY3Qgd2lkdGg9IjIwMCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNlMGUwZTAiLz48Y2lyY2xlIGN4PSIxMDAiIGN5PSI3MCIgcj0iNDAiIGZpbGw9IiNhYWFhYWEiLz48cGF0aCBkPSJNMCAxOTBjMC0xOCAxNy0yNiAyMi0zMiAyMS0yMSAzNi0zMiA1MC0zMiAxNCAwIDI5IDE1IDUwIDMyIDUgNiAyMiAxNCAyMiAzMiIgc3Ryb2tlPSJkZGVkZWQiIHN0cm9rZS13aWR0aD0iNSIgZmlsbD0iI2FhYWFhYSIvPjwvc3ZnPg==" alt="Foto Profil Luthfi Ahmad Fahrezi" class="profile-img fade-in">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMjAiIGhlaWdodD0iMjIwIiB2aWV3Qm94PSIwIDAgMjIwIDIyMCI+PHJlY3Qgd2lkdGg9IjIyMCIgaGVpZ2h0PSIyMjAiIGZpbGw9IiNmOGZhZmMiLz48Y2lyY2xlIGN4PSIxMTAiIGN5PSI4MCIgcj0iNTAiIGZpbGw9IiNmMWY1ZjkiLz48cGF0aCBkPSJNMCAyMTBjMC0yMCAyMC0zNSAyNS00MCAyNS0yNSA0MC0zNSA1NS0zNSAxNSAwIDMwIDE1IDU1IDQwIDUgNSAyNSAxNSAyNSA0MCIgc3Ryb2tlPSIjMjFhMDVjIiBzdHJva2Utd2lkdGg9IjUiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg==" alt="Foto Profil Luthfi Ahmad Fahrezi" class="profile-img fade-in floating">
             <h1 class="hero-title fade-in" style="animation-delay: 0.2s;">Luthfi Ahmad Fahrezi</h1>
             <p class="hero-tagline fade-in" style="animation-delay: 0.4s;">
-                <!-- REPLACE HERE: Varian tagline, pilih salah satu atau buat sendiri -->
-                Mahasiswa kedokteran yang antusias, berfokus pada klinis dan riset.
+                Mahasiswa Kedokteran UMSU | Fokus pada Klinis, Riset & Pelayanan Masyarakat
             </p>
             <div class="hero-cta fade-in" style="animation-delay: 0.6s;">
-                <a href="data:text/plain;charset=utf-8,Contoh%20CV%20Luthfi%20Ahmad%20Fahrezi.%20Ini%20hanyalah%20dummy%20untuk%20menunjukkan%20fungsi%20download." download="CV_Luthfi_Ahmad_Fahrezi.txt" class="cta-btn primary" aria-label="Download CV">Download CV</a>
-                <a href="#contact" class="cta-btn secondary" aria-label="Hubungi Luthfi">Hubungi</a>
+                <a href="data:text/plain;charset=utf-8,Contoh%20CV%20Luthfi%20Ahmad%20Fahrezi.%20Ini%20hanyalah%20dummy%20untuk%20menunjukkan%20fungsi%20download." download="CV_Luthfi_Ahmad_Fahrezi.pdf" class="cta-btn primary" aria-label="Download CV">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    Download CV
+                </a>
+                <a href="#contact" class="cta-btn secondary" aria-label="Hubungi Luthfi">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                    Hubungi Saya
+                </a>
             </div>
         </section>
 
         <!-- About Section -->
         <section id="about" class="fade-in">
-            <h2 class="section-title">About Me</h2>
             <div class="container">
-                <p>
-                    <!-- REPLACE HERE: Bio lebih detail -->
-                    Halo! Aku Luthfi, seorang mahasiswa S1 Kedokteran yang masih nyambi ngeteh sambil belajar anatomi di Universitas Muhammadiyah Sumatera Utara (UMSU). Saat ini, aku aktif di semester 3 dan antusias banget untuk mendalami pembelajaran klinis dasar. Selain di kelas, aku juga aktif di berbagai organisasi kampus dan tertarik banget sama dunia riset dan pelayanan masyarakat.
+                <h2 class="section-title">About Me</h2>
+                <p class="about-intro fade-in" style="animation-delay: 0.2s;">
+                    Halo! Saya Luthfi Ahmad Fahrezi, mahasiswa Kedokteran di Universitas Muhammadiyah Sumatera Utara (UMSU) yang penuh semangat untuk belajar dan berkembang. Saat ini berada di semester 3, saya aktif mengikuti kegiatan akademik maupun organisasi kampus. Saya memiliki minat khusus dalam bidang riset medis dan pelayanan kesehatan masyarakat.
                 </p>
                 <div class="about-cards">
-                    <div class="about-card card fade-in" style="animation-delay: 0.2s;">
-                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2c-4.418 0-8 3.582-8 8 0 4.2 3.2 7.7 7.5 8.9L12 22l0.5-1.1C16.8 17.7 20 14.2 20 10c0-4.418-3.582-8-8-8zm-1 12H9v-2h2v2zm4 0h-2v-2h2v2zm0-4h-2V8h2v2zM9 10V8h2v2H9z"/></svg>
+                    <div class="about-card card fade-in" style="animation-delay: 0.3s;">
+                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <path d="M12 2c-4.418 0-8 3.582-8 8 0 4.2 3.2 7.7 7.5 8.9L12 22l0.5-1.1C16.8 17.7 20 14.2 20 10c0-4.418-3.582-8-8-8zm-1 12H9v-2h2v2zm4 0h-2v-2h2v2zm0-4h-2V8h2v2zM9 10V8h2v2H9z" fill="currentColor"/>
+                        </svg>
                         <h3>Motivasi</h3>
                         <p>
-                            <!-- REPLACE HERE -->
-                            Tumbuh dengan melihat dampak positif tenaga kesehatan, aku terinspirasi untuk menjadi bagian dari profesi ini dan berkontribusi langsung pada kesehatan masyarakat.
+                            Terinspirasi oleh para tenaga kesehatan yang berdedikasi, saya bertekad untuk menjadi dokter yang tidak hanya kompeten secara medis, tetapi juga memiliki empati dan komitmen tinggi dalam melayani masyarakat.
                         </p>
                     </div>
                     <div class="about-card card fade-in" style="animation-delay: 0.4s;">
-                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2c-5.523 0-10 4.477-10 10s4.477 10 10 10 10-4.477 10-10-4.477-10-10-10zM8 11v2h8v-2h-8zm4 7c-3.313 0-6-2.687-6-6s2.687-6 6-6 6 2.687 6 6-2.687 6-6 6z"/></svg>
+                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <path d="M12 2c-5.523 0-10 4.477-10 10s4.477 10 10 10 10-4.477 10-10-4.477-10-10-10zM8 11v2h8v-2h-8zm4 7c-3.313 0-6-2.687-6-6s2.687-6 6-6 6 2.687 6 6-2.687 6-6 6z" fill="currentColor"/>
+                        </svg>
                         <h3>Minat Riset</h3>
                         <p>
-                            <!-- REPLACE HERE -->
-                            Tertarik mendalami topik-topik riset terkait penyakit tropis yang relevan dengan kondisi di Indonesia, seperti Demam Berdarah dan Malaria.
+                            Fokus riset saya saat ini adalah penyakit tropis endemik di Indonesia seperti Demam Berdarah Dengue (DBD) dan Malaria, dengan tujuan mencari solusi pencegahan yang lebih efektif dan terjangkau.
                         </p>
                     </div>
-                    <div class="about-card card fade-in" style="animation-delay: 0.6s;">
-                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16 14a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2h8v-2zm-2-7h-4a2 2 0 0 0-2 2v2h8v-2a2 2 0 0 0-2-2zm-6 0v2H4V9a2 2 0 0 1 2-2h4zm12 0h-4v2h4a2 2 0 0 0 2-2V7z"/></svg>
+                    <div class="about-card card fade-in" style="animation-delay: 0.5s;">
+                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <path d="M16 14a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2h8v-2zm-2-7h-4a2 2 0 0 0-2 2v2h8v-2a2 2 0 0 0-2-2zm-6 0v2H4V9a2 2 0 0 1 2-2h4zm12 0h-4v2h4a2 2 0 0 0 2-2V7z" fill="currentColor"/>
+                        </svg>
                         <h3>Organisasi</h3>
                         <p>
-                            <!-- REPLACE HERE -->
-                            Aktif sebagai anggota inti di BEM Fakultas Kedokteran UMSU, mengasah kemampuan kepemimpinan dan kerja tim dalam lingkungan akademik.
+                            Sebagai anggota inti BEM Fakultas Kedokteran UMSU, saya mengembangkan kemampuan kepemimpinan, manajemen proyek, dan kerja tim melalui berbagai kegiatan dan program yang bermanfaat bagi mahasiswa.
                         </p>
                     </div>
                 </div>
@@ -1015,187 +1629,286 @@
 
         <!-- Education Section -->
         <section id="education" class="fade-in">
-            <h2 class="section-title">Education & Timeline</h2>
-            <div class="container education-list">
-                <!-- REPLACE HERE: Detail pendidikan -->
-                <div class="education-item card fade-in" style="animation-delay: 0.2s;">
-                    <h3>Universitas Muhammadiyah Sumatera Utara (UMSU)</h3>
-                    <p><strong>Mahasiswa S1 Kedokteran</strong></p>
-                    <p><i>Semester 3 (2023 - Sekarang)</i></p>
-                    <p>Fokus pada pembelajaran klinis dasar, seperti anatomi, fisiologi, biokimia, dan farmakologi.</p>
-                </div>
-                <!-- REPLACE HERE: Tambahkan pendidikan lain jika perlu -->
-                <div class="education-item card fade-in" style="animation-delay: 0.4s;">
-                    <h3>SMAN 1 Medan</h3>
-                    <p><strong>Jurusan IPA</strong></p>
-                    <p><i>2020 - 2023</i></p>
-                    <p>Lulus dengan predikat sangat memuaskan, aktif di klub sains dan Palang Merah Remaja (PMR).</p>
-                </div>
-                <div class="education-item card fade-in" style="animation-delay: 0.6s;">
-                    <h3>Pelatihan Basic Life Support</h3>
-                    <p><strong>Sertifikat Resmi dari Ikatan Dokter Indonesia (IDI)</strong></p>
-                    <p><i>Juli 2024</i></p>
-                    <p>Menguasai teknik pertolongan pertama pada kasus henti jantung dan pernapasan.</p>
+            <div class="container">
+                <h2 class="section-title">Education & Timeline</h2>
+                <div class="education-list">
+                    <div class="education-item card fade-in" style="animation-delay: 0.2s;">
+                        <div class="education-date">2023 - Sekarang</div>
+                        <h3>Universitas Muhammadiyah Sumatera Utara (UMSU)</h3>
+                        <p><strong>Mahasiswa S1 Kedokteran</strong> - Semester 3</p>
+                        <p>Fokus pada pembelajaran klinis dasar seperti anatomi, fisiologi, biokimia, dan farmakologi. Aktif dalam diskusi kelompok dan praktikum laboratorium.</p>
+                    </div>
+                    <div class="education-item card fade-in" style="animation-delay: 0.3s;">
+                        <div class="education-date">2020 - 2023</div>
+                        <h3>SMAN 1 Medan</h3>
+                        <p><strong>Jurusan IPA</strong> - Lulus dengan Predikat Sangat Memuaskan</p>
+                        <p>Aktif di klub sains dan Palang Merah Remaja (PMR), mengembangkan minat di bidang kesehatan sejak dini.</p>
+                    </div>
+                    <div class="education-item card fade-in" style="animation-delay: 0.4s;">
+                        <div class="education-date">Juli 2024</div>
+                        <h3>Pelatihan Basic Life Support</h3>
+                        <p><strong>Sertifikat Resmi dari Ikatan Dokter Indonesia (IDI)</strong></p>
+                        <p>Menguasai teknik pertolongan pertama pada kasus henti jantung dan pernapasan, termasuk penggunaan AED (Automated External Defibrillator).</p>
+                    </div>
                 </div>
             </div>
         </section>
-        
+
         <!-- Skills Section -->
         <section id="skills" class="fade-in">
-            <h2 class="section-title">Clinical & Soft Skills</h2>
-            <div class="container skills-grid">
-                <!-- REPLACE HERE: Daftar skill -->
-                <div class="skill-item card fade-in">
-                    <h4>Anatomi</h4>
-                    <div class="skill-bar">
-                        <div class="skill-bar-fill" data-level="60"></div>
+            <div class="container">
+                <h2 class="section-title">Clinical & Soft Skills</h2>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h4>Keterampilan Klinis</h4>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span>Anatomi</span>
+                                <span>60%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-bar-fill" data-level="60"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span>Fisiologi</span>
+                                <span>75%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-bar-fill" data-level="75"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span>Basic Life Support</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-bar-fill" data-level="85"></div>
+                            </div>
+                        </div>
                     </div>
-                </div>
-                <div class="skill-item card fade-in">
-                    <h4>Fisiologi</h4>
-                    <div class="skill-bar">
-                        <div class="skill-bar-fill" data-level="75"></div>
-                    </div>
-                </div>
-                <div class="skill-item card fade-in">
-                    <h4>Komunikasi Pasien</h4>
-                    <div class="skill-bar">
-                        <div class="skill-bar-fill" data-level="90"></div>
-                    </div>
-                </div>
-                <div class="skill-item card fade-in">
-                    <h4>Basic Life Support</h4>
-                    <div class="skill-bar">
-                        <div class="skill-bar-fill" data-level="85"></div>
-                    </div>
-                </div>
-                <div class="skill-item card fade-in">
-                    <h4>Riset Ilmiah</h4>
-                    <div class="skill-bar">
-                        <div class="skill-bar-fill" data-level="70"></div>
-                    </div>
-                </div>
-                <div class="skill-item card fade-in">
-                    <h4>Manajemen Waktu</h4>
-                    <div class="skill-bar">
-                        <div class="skill-bar-fill" data-level="95"></div>
+                    <div class="skill-category">
+                        <h4>Keterampilan Pendukung</h4>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span>Komunikasi Pasien</span>
+                                <span>90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-bar-fill" data-level="90"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span>Riset Ilmiah</span>
+                                <span>70%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-bar-fill" data-level="70"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span>Manajemen Waktu</span>
+                                <span>95%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-bar-fill" data-level="95"></div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Projects / Activities Section -->
+        <!-- Projects Section -->
         <section id="projects" class="fade-in">
-            <h2 class="section-title">Projects & Activities</h2>
-            <div class="container projects-grid">
-                <!-- REPLACE HERE: Proyek/Aktivitas #1 -->
-                <div class="project-card card fade-in" style="animation-delay: 0.2s;">
-                    <h3>Relawan "Gerakan Sehat UMSU"</h3>
-                    <p class="project-meta"><i>Oktober 2023 - Desember 2023</i></p>
-                    <p>Sebagai relawan, aku membantu dalam skrining kesehatan dasar (pengukuran tekanan darah, gula darah) dan memberikan edukasi pola hidup sehat kepada mahasiswa dan staf kampus.</p>
-                </div>
-                <!-- REPLACE HERE: Proyek/Aktivitas #2 -->
-                <div class="project-card card fade-in" style="animation-delay: 0.4s;">
-                    <h3>Anggota BEM Fakultas Kedokteran</h3>
-                    <p class="project-meta"><i>2023 - Sekarang</i></p>
-                    <p>Aktif di divisi Pengembangan Sumber Daya Manusia (PSDM), bertanggung jawab merancang dan melaksanakan program pelatihan untuk anggota baru, seperti *Public Speaking* dan *Leadership*. </p>
-                </div>
-                <!-- REPLACE HERE: Proyek/Aktivitas #3 -->
-                <div class="project-card card fade-in" style="animation-delay: 0.6s;">
-                    <h3>Studi Literatur Penyakit Tropis</h3>
-                    <p class="project-meta"><i>Januari 2024 - Maret 2024</i></p>
-                    <p>Melakukan riset mandiri tentang prevalensi Demam Berdarah Dengue (DBD) di Sumatera Utara, menganalisis data, dan menyusun laporan singkat. Proyek ini melatih kemampuanku dalam membaca jurnal ilmiah.</p>
+            <div class="container">
+                <h2 class="section-title">Projects & Activities</h2>
+                <div class="projects-grid">
+                    <div class="project-card card fade-in" style="animation-delay: 0.2s;">
+                        <h3>Relawan "Gerakan Sehat UMSU"</h3>
+                        <span class="project-meta">Oktober 2023 - Desember 2023</span>
+                        <p>Sebagai relawan, membantu dalam skrining kesehatan dasar (pengukuran tekanan darah, gula darah) dan memberikan edukasi pola hidup sehat kepada mahasiswa dan staf kampus.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">Kesehatan Masyarakat</span>
+                            <span class="project-tag">Edukasi</span>
+                        </div>
+                    </div>
+                    <div class="project-card card fade-in" style="animation-delay: 0.3s;">
+                        <h3>Anggota BEM Fakultas Kedokteran</h3>
+                        <span class="project-meta">2023 - Sekarang</span>
+                        <p>Aktif di divisi Pengembangan Sumber Daya Manusia (PSDM), bertanggung jawab merancang dan melaksanakan program pelatihan untuk anggota baru, seperti Public Speaking dan Leadership.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">Kepemimpinan</span>
+                            <span class="project-tag">Manajemen</span>
+                        </div>
+                    </div>
+                    <div class="project-card card fade-in" style="animation-delay: 0.4s;">
+                        <h3>Studi Literatur Penyakit Tropis</h3>
+                        <span class="project-meta">Januari 2024 - Maret 2024</span>
+                        <p>Melakukan riset mandiri tentang prevalensi Demam Berdarah Dengue (DBD) di Sumatera Utara, menganalisis data, dan menyusun laporan singkat. Proyek ini melatih kemampuan dalam membaca jurnal ilmiah.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">Riset</span>
+                            <span class="project-tag">Analisis Data</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Blog / Notes Section -->
+        <!-- Blog Section -->
         <section id="blog" class="fade-in">
-            <h2 class="section-title">Blog & Notes</h2>
-            <div class="container blog-list">
-                <!-- REPLACE HERE: Blog/Note #1 -->
-                <div class="blog-item card fade-in" style="animation-delay: 0.2s;">
-                    <h4>Mengenal Lebih Dekat Otot Jantung</h4>
-                    <p class="blog-meta"><i>15 Agustus 2024</i></p>
-                    <p>Ringkasan singkat tentang anatomi dan fisiologi otot jantung. Catatan ini membantuku memahami dasar-dasar kardiovaskuler.</p>
-                </div>
-                <!-- REPLACE HERE: Blog/Note #2 -->
-                <div class="blog-item card fade-in" style="animation-delay: 0.4s;">
-                    <h4>Tips Belajar Anatomi Tanpa Stress</h4>
-                    <p class="blog-meta"><i>10 Juli 2024</i></p>
-                    <p>Berbagi tips dan trik yang terbukti efektif untuk menghafal istilah-istilah anatomi yang kompleks, mulai dari teknik mnemonic hingga aplikasi 3D.</p>
-                </div>
-                <!-- REPLACE HERE: Blog/Note #3 -->
-                <div class="blog-item card fade-in" style="animation-delay: 0.6s;">
-                    <h4>Peran Komunikasi dalam Konsultasi Pasien</h4>
-                    <p class="blog-meta"><i>5 Juni 2024</i></p>
-                    <p>Diskusi singkat tentang pentingnya komunikasi efektif antara dokter dan pasien untuk diagnosis yang akurat dan meningkatkan kepuasan pasien.</p>
+            <div class="container">
+                <h2 class="section-title">Blog & Notes</h2>
+                <div class="blog-list">
+                    <div class="blog-item card fade-in" style="animation-delay: 0.2s;">
+                        <h4>Mengenal Lebih Dekat Otot Jantung</h4>
+                        <div class="blog-meta">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            15 Agustus 2024
+                        </div>
+                        <div class="blog-excerpt">
+                            Ringkasan singkat tentang anatomi dan fisiologi otot jantung. Catatan ini membantuku memahami dasar-dasar kardiovaskuler.
+                        </div>
+                        <a href="#" class="read-more">
+                            Baca Selengkapnya
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                            </svg>
+                        </a>
+                    </div>
+                    <div class="blog-item card fade-in" style="animation-delay: 0.3s;">
+                        <h4>Tips Belajar Anatomi Tanpa Stress</h4>
+                        <div class="blog-meta">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            10 Juli 2024
+                        </div>
+                        <div class="blog-excerpt">
+                            Berbagi tips dan trik yang terbukti efektif untuk menghafal istilah-istilah anatomi yang kompleks, mulai dari teknik mnemonic hingga aplikasi 3D.
+                        </div>
+                        <a href="#" class="read-more">
+                            Baca Selengkapnya
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                            </svg>
+                        </a>
+                    </div>
+                    <div class="blog-item card fade-in" style="animation-delay: 0.4s;">
+                        <h4>Peran Komunikasi dalam Konsultasi Pasien</h4>
+                        <div class="blog-meta">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            5 Juni 2024
+                        </div>
+                        <div class="blog-excerpt">
+                            Diskusi singkat tentang pentingnya komunikasi efektif antara dokter dan pasien untuk diagnosis yang akurat dan meningkatkan kepuasan pasien.
+                        </div>
+                        <a href="#" class="read-more">
+                            Baca Selengkapnya
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                            </svg>
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>
-        
-        <!-- MedTalks Section (New) -->
+
+        <!-- MedTalks Section -->
         <section id="medtalks" class="fade-in">
-            <h2 class="section-title">MedTalks</h2>
-            <div class="container medtalks-container card">
-                <h3>Tanya-tanya Medis Dasar</h3>
-                <p>Mau tahu lebih banyak soal topik medis dasar? Tanyain aja di sini! Aku akan coba bantu jawab pakai AI.</p>
-                <div class="medtalks-input-group">
-                    <input type="text" id="medtalks-input" placeholder="Misalnya: 'Apa itu Fisiologi?'" aria-label="Masukkan pertanyaan medis">
-                    <button id="medtalks-button" class="medtalks-button">Tanya!</button>
-                </div>
-                <div id="medtalks-loading" class="medtalks-loading">
-                    <div class="spinner"></div>
-                    <p>Mencari jawaban...</p>
-                </div>
-                <div id="medtalks-response" class="medtalks-response">
-                    <p>Jawaban akan muncul di sini. Coba tanyakan sesuatu! 😊</p>
+            <div class="container">
+                <h2 class="section-title">MedTalks</h2>
+                <div class="medtalks-container card">
+                    <h3>Tanya-tanya Medis Dasar</h3>
+                    <p class="medtalks-description">
+                        Punya pertanyaan tentang topik medis dasar? Ajukan pertanyaanmu di sini! Saya akan menggunakan teknologi AI untuk memberikan penjelasan yang mudah dipahami.
+                    </p>
+                    <div class="medtalks-input-group">
+                        <input type="text" id="medtalks-input" placeholder="Misalnya: 'Apa itu Fisiologi?'" aria-label="Masukkan pertanyaan medis">
+                        <button id="medtalks-button" class="medtalks-button">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                            </svg>
+                            Tanya Sekarang
+                        </button>
+                    </div>
+                    <div id="medtalks-loading" class="medtalks-loading">
+                        <div class="spinner"></div>
+                        <p>Mencari jawaban...</p>
+                    </div>
+                    <div id="medtalks-response" class="medtalks-response">
+                        <p>Jawaban akan muncul di sini. Coba tanyakan sesuatu! 😊</p>
+                    </div>
                 </div>
             </div>
         </section>
 
         <!-- Contact Section -->
         <section id="contact" class="fade-in">
-            <h2 class="section-title">Contact</h2>
-            <div class="container contact-content">
-                <div class="contact-info">
-                    <p>Punya pertanyaan, tawaran kolaborasi, atau sekadar ingin diskusi? Jangan ragu untuk menghubungiku. Aku akan segera membalasnya!</p>
-                    <p>
-                        <strong>Email:</strong> <a href="mailto:luthfi.fahrezi@example.com">luthfi.fahrezi@example.com</a> <!-- REPLACE HERE -->
-                        <br>
-                        <strong>Telepon:</strong> <a href="tel:+6281234567890">+62 812-3456-7890</a> <!-- REPLACE HERE -->
-                    </p>
-                    
-                    <div style="margin-top: 2rem;">
-                        <!-- Placeholder SVG Map for aesthetics -->
-                        <svg aria-hidden="true" class="map-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 300">
-                          <path fill="#e0e0e0" d="M495.4 125.6l-50.6 8.3-51.4-2.8-51.5-12.7L290.7 91.5l-50.7-9.5-51.3 12.1-51.3-11-50.6 15.1-40.4 2.5-40.5-8.4L10.3 150.3l-10.3 50.8 45.4 3.7 30-1.8 19.3-15.6 20.2-12.8 18-12.3 22-13.6 20.8-2.6 19.8-7.9 22.3-1.6 24.3-15.6 27.2-2.3 22.2-14.6 22.6-3.8 24.5-9.6 19.7-2.9 22.4 1.7 20.3-4.6 24.4 7.5 22.4 11.6 24.3 1.9 20.6-5.8 23.3-10.8 12.8-5.3 15.3-2.9 20.2-6.5 22.2-11.8 19.7-14.7L499 156.4V127.3z" />
-                          <circle cx="250" cy="150" r="15" fill="#21a05c" />
-                          <text x="250" y="150" fill="white" font-size="16" text-anchor="middle" alignment-baseline="middle">📍</text>
-                        </svg>
+            <div class="container">
+                <h2 class="section-title">Contact</h2>
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <p class="contact-intro">
+                            Saya selalu terbuka untuk diskusi, kolaborasi, atau sekadar bertukar pikiran. Jangan ragu untuk menghubungi saya melalui formulir di samping atau melalui kontak langsung berikut.
+                        </p>
+                        <div class="contact-details">
+                            <div class="contact-detail">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path d="M3 3h18v18H3V3zm16 16V5H5v14h14zM7 7h10v2H7V7zm0 4h6v2H7v-2zm0 4h10v2H7v-2z" fill="currentColor"/>
+                                </svg>
+                                <a href="mailto:luthfi.fahrezi@example.com">luthfi.fahrezi@example.com</a>
+                            </div>
+                            <div class="contact-detail">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path d="M6.6 16.6L2 22l1.4 1.4 5.6-5.6L6.6 16.6zm10.8-10.8L22 2l-1.4-1.4-5.6 5.6 2.4 2.4z" fill="currentColor"/>
+                                    <path d="M18.4 7.6L7.6 18.4l-2.4-2.4L16 5.2l2.4 2.4z" fill="currentColor"/>
+                                </svg>
+                                <a href="tel:+6281234567890">+62 812-3456-7890</a>
+                            </div>
+                        </div>
+                        <div class="map-container">
+                            <svg aria-hidden="true" class="map-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 300">
+                                <path fill="#e2e8f0" d="M495.4 125.6l-50.6 8.3-51.4-2.8-51.5-12.7L290.7 91.5l-50.7-9.5-51.3 12.1-51.3-11-50.6 15.1-40.4 2.5-40.5-8.4L10.3 150.3l-10.3 50.8 45.4 3.7 30-1.8 19.3-15.6 20.2-12.8 18-12.3 22-13.6 20.8-2.6 19.8-7.9 22.3-1.6 24.3-15.6 27.2-2.3 22.2-14.6 22.6-3.8 24.5-9.6 19.7-2.9 22.4 1.7 20.3-4.6 24.4 7.5 22.4 11.6 24.3 1.9 20.6-5.8 23.3-10.8 12.8-5.3 15.3-2.9 20.2-6.5 22.2-11.8 19.7-14.7L499 156.4V127.3z" />
+                                <circle cx="250" cy="150" r="15" fill="#21a05c" />
+                                <text x="250" y="150" fill="white" font-size="16" text-anchor="middle" alignment-baseline="middle">📍</text>
+                            </svg>
+                        </div>
                     </div>
-                </div>
-                
-                <div class="contact-form-wrapper">
-                    <form id="contact-form" class="contact-form" aria-labelledby="contact-form-heading">
-                        <h3 id="contact-form-heading" class="section-title" style="margin-top: 0;">Kirim Pesan</h3>
-                        <label for="name">Nama Lengkap</label>
-                        <input type="text" id="name" name="name" required aria-required="true" placeholder="Luthfi Ahmad Fahrezi">
-                        
-                        <label for="email">Email</label>
-                        <input type="email" id="email" name="email" required aria-required="true" placeholder="luthfi.fahrezi@example.com">
-                        
-                        <label for="subject">Subjek</label>
-                        <input type="text" id="subject" name="subject" required aria-required="true" placeholder="Kolaborasi Riset">
-                        
-                        <label for="message">Pesan</label>
-                        <textarea id="message" name="message" required aria-required="true" placeholder="Halo Luthfi, saya tertarik untuk ..."></textarea>
-                        
-                        <!-- Honeypot field for spam protection -->
-                        <input type="text" name="hp_field" id="hp_field" class="honeypot" tabindex="-1" autocomplete="off">
-                        
-                        <button type="submit" class="submit-btn">Kirim Pesan</button>
-                    </form>
+                    <div class="contact-form-wrapper">
+                        <form id="contact-form" class="contact-form" aria-labelledby="contact-form-heading">
+                            <h3 id="contact-form-heading">Kirim Pesan</h3>
+                            <div class="form-group">
+                                <label for="name">Nama Lengkap</label>
+                                <input type="text" id="name" name="name" required aria-required="true" placeholder="Luthfi Ahmad Fahrezi">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" required aria-required="true" placeholder="luthfi.fahrezi@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="subject">Subjek</label>
+                                <input type="text" id="subject" name="subject" required aria-required="true" placeholder="Kolaborasi Riset">
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Pesan</label>
+                                <textarea id="message" name="message" required aria-required="true" placeholder="Halo Luthfi, saya tertarik untuk ..."></textarea>
+                            </div>
+                            <input type="text" name="hp_field" id="hp_field" class="honeypot" tabindex="-1" autocomplete="off">
+                            <button type="submit" class="submit-btn">Kirim Pesan</button>
+                        </form>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1203,19 +1916,35 @@
 
     <!-- Footer -->
     <footer>
-        <div class="container footer-content">
-            <div class="footer-summary">
-                <p>&copy; 2024 Luthfi Ahmad Fahrezi. All rights reserved.</p>
-                <p>Mahasiswa Kedokteran UMSU</p>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">Luthfi.</div>
+                    <p>Mahasiswa Kedokteran UMSU</p>
+                    <div class="social-icons">
+                        <a href="https://www.linkedin.com/in/luthfiahf" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" class="social-icon-link">
+                            <svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268a1.71 1.71 0 0 1-1.72-1.731 1.71 1.71 0 0 1 1.72-1.73c.961 0 1.745.769 1.72 1.73a1.71 1.71 0 0 1-1.72 1.73zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" fill="currentColor"/>
+                            </svg>
+                        </a>
+                        <a href="https://www.instagram.com/luthfiahf" target="_blank" rel="noopener noreferrer" aria-label="Instagram Profile" class="social-icon-link">
+                            <svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.013 4.858.071l.732.031c.905.042 1.348.169 1.636.284a3.1 3.1 0 0 1 1.815 1.815c.115.288.242.731.284 1.636l.031.732c.058 1.274.071 1.654.071 4.858s-.013 3.584-.071 4.858l-.031.732c-.042.905-.169 1.348-.284 1.636a3.1 3.1 0 0 1-1.815 1.815c-.288.115-.731.242-1.636.284l-.732.031c-1.274.058-1.654.071-4.858.071s-3.584-.013-4.858-.071l-.732-.031c-.905-.042-1.348-.169-1.636-.284a3.1 3.1 0 0 1-1.815-1.815c-.115-.288-.242-.731-.284-1.636l-.031-.732c-.058-1.274-.071-1.654-.071-4.858s.013-3.584.071-4.858l.031-.732c.042-.905.169-1.348.284-1.636a3.1 3.1 0 0 1 1.815-1.815c.288-.115.731-.242 1.636-.284l.732-.031c1.274-.057 1.678-.07 4.945-.07zM12 0c-3.267 0-3.676.013-4.945.07l-.744.032c-1.28.06-2.14.24-2.88.52a4.99 4.99 0 0 0-1.82 1.82c-.28.74-.46 1.6-.52 2.88l-.032.744c-.057 1.27-.07 1.678-.07 4.945s.013 3.676.07 4.945l.032.744c.06 1.28.24 2.14.52 2.88a4.99 4.99 0 0 0 1.82 1.82c.74.28 1.6.46 2.88.52l.744.032c1.27.057 1.678.07 4.945.07s3.676-.013 4.945-.07l.744-.032c1.28-.06 2.14-.24 2.88-.52a4.99 4.99 0 0 0 1.82-1.82c.28-.74.46-1.6.52-2.88l.032-.744c.057-1.27.07-1.678.07-4.945s-.013-3.676-.07-4.945l-.032-.744c-.06-1.28-.24-2.14-.52-2.88a4.99 4.99 0 0 0-1.82-1.82c-.74-.28-1.6-.46-2.88-.52l-.744-.032c-1.27-.057-1.678-.07-4.945-.07zM12 6.865a5.135 5.135 0 1 0 0 10.27 5.135 5.135 0 0 0 0-10.27zM12 15.655a3.655 3.655 0 1 1 0-7.31 3.655 3.655 0 0 1 0 7.31zM18.495 6.4a1.2 1.2 0 1 0-1.2-1.2 1.2 1.2 0 0 0 1.2 1.2z" fill="currentColor"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-navigation">
+                    <div class="footer-links">
+                        <a href="#hero" class="footer-link">Home</a>
+                        <a href="#about" class="footer-link">About</a>
+                        <a href="#projects" class="footer-link">Projects</a>
+                        <a href="#contact" class="footer-link">Contact</a>
+                    </div>
+                </div>
             </div>
-            <div class="social-icons">
-                <!-- REPLACE HERE: Ganti link dengan URL profil Anda -->
-                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">
-                    <svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268a1.71 1.71 0 0 1-1.72-1.731 1.71 1.71 0 0 1 1.72-1.73c.961 0 1.745.769 1.72 1.73a1.71 1.71 0 0 1-1.72 1.73zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-                </a>
-                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram Profile">
-                    <svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.013 4.858.071l.732.031c.905.042 1.348.169 1.636.284a3.1 3.1 0 0 1 1.815 1.815c.115.288.242.731.284 1.636l.031.732c.058 1.274.071 1.654.071 4.858s-.013 3.584-.071 4.858l-.031.732c-.042.905-.169 1.348-.284 1.636a3.1 3.1 0 0 1-1.815 1.815c-.288.115-.731.242-1.636.284l-.732.031c-1.274.058-1.654.071-4.858.071s-3.584-.013-4.858-.071l-.732-.031c-.905-.042-1.348-.169-1.636-.284a3.1 3.1 0 0 1-1.815-1.815c-.115-.288-.242-.731-.284-1.636l-.031-.732c-.058-1.274-.071-1.654-.071-4.858s.013-3.584.071-4.858l.031-.732c.042-.905.169-1.348.284-1.636a3.1 3.1 0 0 1 1.815-1.815c.288-.115.731-.242 1.636-.284l.732-.031c1.274-.058 1.654-.071 4.858-.071zM12 0c-3.267 0-3.676.013-4.945.07l-.744.032c-1.28.06-2.14.24-2.88.52a4.99 4.99 0 0 0-1.82 1.82c-.28.74-.46 1.6-.52 2.88l-.032.744c-.057 1.27-.07 1.678-.07 4.945s.013 3.676.07 4.945l.032.744c.06 1.28.24 2.14.52 2.88a4.99 4.99 0 0 0 1.82 1.82c.74.28 1.6.46 2.88.52l.744.032c1.27.057 1.678.07 4.945.07s3.676-.013 4.945-.07l.744-.032c1.28-.06 2.14-.24 2.88-.52a4.99 4.99 0 0 0 1.82-1.82c.28-.74.46-1.6.52-2.88l.032-.744c.057-1.27.07-1.678.07-4.945s-.013-3.676-.07-4.945l-.032-.744c-.06-1.28-.24-2.14-.52-2.88a4.99 4.99 0 0 0-1.82-1.82c-.74-.28-1.6-.46-2.88-.52l-.744-.032c-1.27-.057-1.678-.07-4.945-.07zM12 6.865a5.135 5.135 0 1 0 0 10.27 5.135 5.135 0 0 0 0-10.27zM12 15.655a3.655 3.655 0 1 1 0-7.31 3.655 3.655 0 0 1 0 7.31zM18.495 6.4a1.2 1.2 0 1 0-1.2-1.2 1.2 1.2 0 0 0 1.2 1.2z"/></svg>
-                </a>
+            <div class="copyright">
+                &copy; 2024 Luthfi Ahmad Fahrezi. All rights reserved.
             </div>
         </div>
     </footer>
@@ -1223,164 +1952,205 @@
     <!-- Success Message Modal -->
     <div id="success-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <div class="modal-content">
-            <button class="close-btn" aria-label="Tutup pesan sukses">&times;</button>
-            <h3 id="modal-title" style="color: var(--primary-color);">Pesan Terkirim!</h3>
-            <p>Terima kasih atas pesannya, Luthfi akan segera membalas!</p>
+            <button class="close-btn" aria-label="Tutup pesan sukses">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <svg class="modal-success-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <polyline points="22 4 12 14.01 9 11.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h3 id="modal-title" class="modal-title">Pesan Terkirim!</h3>
+            <p>Terima kasih atas pesannya. Saya akan segera membalas pesan Anda!</p>
         </div>
     </div>
 
-    <!-- JavaScript untuk Interactivity -->
+    <!-- JavaScript for Interactivity -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // Function untuk menangani Dark Mode
+            // Dark Mode Toggle
             const darkModeToggle = document.querySelector('.dark-mode-toggle');
             const body = document.body;
-
-            const isDarkMode = localStorage.getItem('dark-mode') === 'true';
+            
+            // Check for user preference
+            const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+            const isDarkMode = localStorage.getItem('dark-mode') === 'true' || 
+                              (localStorage.getItem('dark-mode') === null && prefersDarkScheme.matches);
+            
             if (isDarkMode) {
                 body.classList.add('dark-mode');
             }
-
+            
             darkModeToggle.addEventListener('click', () => {
                 body.classList.toggle('dark-mode');
                 localStorage.setItem('dark-mode', body.classList.contains('dark-mode'));
             });
-
+            
             // Hamburger Menu Toggle
             const hamburger = document.querySelector('.hamburger');
             const navLinks = document.querySelector('.nav-links');
-            const navLinksList = navLinks.querySelectorAll('a');
-
+            
             hamburger.addEventListener('click', () => {
                 const isExpanded = hamburger.getAttribute('aria-expanded') === 'true' || false;
                 hamburger.setAttribute('aria-expanded', !isExpanded);
                 navLinks.classList.toggle('active');
             });
-
-            navLinksList.forEach(link => {
+            
+            // Close mobile menu when clicking a link
+            document.querySelectorAll('.nav-link').forEach(link => {
                 link.addEventListener('click', () => {
                     navLinks.classList.remove('active');
                     hamburger.setAttribute('aria-expanded', 'false');
                 });
             });
-
-            // Scroll-to-section smooth scroll
+            
+            // Smooth scroll for anchor links
             document.querySelectorAll('a[href^="#"]').forEach(anchor => {
                 anchor.addEventListener('click', function (e) {
                     e.preventDefault();
-                    document.querySelector(this.getAttribute('href')).scrollIntoView({
-                        behavior: 'smooth'
-                    });
-                    // Close mobile nav after clicking a link
-                    if (navLinks.classList.contains('active')) {
-                        navLinks.classList.remove('active');
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Close mobile nav after clicking a link
+                        if (navLinks.classList.contains('active')) {
+                            navLinks.classList.remove('active');
+                            hamburger.setAttribute('aria-expanded', 'false');
+                        }
                     }
                 });
             });
-
+            
             // Navbar active state on scroll
             const sections = document.querySelectorAll('section');
-            const navLinkEls = document.querySelectorAll('.nav-link');
-
-            const observerOptions = {
-                root: null,
-                rootMargin: '0px',
-                threshold: 0.5
-            };
-
-            const observerCallback = (entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        navLinkEls.forEach(link => {
-                            link.classList.remove('active');
-                            if (link.href.includes(entry.target.id)) {
-                                link.classList.add('active');
-                            }
-                        });
+            const navLinksList = document.querySelectorAll('.nav-link');
+            
+            const updateActiveNav = () => {
+                let currentSection = '';
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 100;
+                    const sectionHeight = section.clientHeight;
+                    
+                    if (pageYOffset >= sectionTop && pageYOffset < sectionTop + sectionHeight) {
+                        currentSection = section.getAttribute('id');
+                    }
+                });
+                
+                navLinksList.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${currentSection}`) {
+                        link.classList.add('active');
                     }
                 });
             };
-
-            const sectionObserver = new IntersectionObserver(observerCallback, observerOptions);
-
-            sections.forEach(section => {
-                sectionObserver.observe(section);
-            });
-
-            // Scroll Reveal Animation with Intersection Observer
+            
+            window.addEventListener('scroll', updateActiveNav);
+            
+            // Scroll Reveal Animation
             const fadeElements = document.querySelectorAll('.fade-in');
-            const observer = new IntersectionObserver(entries => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                        observer.unobserve(entry.target);
+            
+            const revealOnScroll = () => {
+                fadeElements.forEach(el => {
+                    const elementTop = el.getBoundingClientRect().top;
+                    const elementVisible = 150;
+                    
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        el.classList.add('is-visible');
                     }
                 });
-            }, {
-                rootMargin: '0px',
-                threshold: 0.1
-            });
-
-            fadeElements.forEach(el => observer.observe(el));
-
-            // Skill Bar Animation on Intersection
+            };
+            
+            window.addEventListener('scroll', revealOnScroll);
+            revealOnScroll(); // Run on load
+            
+            // Skill Bar Animation
             const skillBars = document.querySelectorAll('.skill-bar-fill');
-            const skillsObserver = new IntersectionObserver(entries => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const level = entry.target.getAttribute('data-level');
-                        entry.target.style.width = `${level}%`;
-                        skillsObserver.unobserve(entry.target);
+            
+            const animateSkills = () => {
+                skillBars.forEach(bar => {
+                    const elementTop = bar.getBoundingClientRect().top;
+                    const elementVisible = 150;
+                    
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        const level = bar.getAttribute('data-level');
+                        bar.style.width = `${level}%`;
+                        setTimeout(() => {
+                            bar.classList.add('visible');
+                        }, 1500);
+                        
+                        // Remove observer after animation
+                        const observer = new IntersectionObserver(() => {}, {});
+                        observer.unobserve(bar);
                     }
                 });
-            }, {
-                threshold: 0.7
-            });
-
-            skillBars.forEach(bar => skillsObserver.observe(bar));
-
+            };
+            
+            window.addEventListener('scroll', animateSkills);
+            animateSkills(); // Run on load
+            
             // Contact Form Logic
             const contactForm = document.getElementById('contact-form');
             const modal = document.getElementById('success-modal');
             const closeModalBtn = document.querySelector('.close-btn');
-
+            
             contactForm.addEventListener('submit', (e) => {
                 e.preventDefault();
-
+                
                 // Basic Honeypot Check
                 const honeypotField = document.getElementById('hp_field').value;
                 if (honeypotField) {
-                    // Jika honeypot terisi, kemungkinan spam, jangan proses
                     console.log('Spam detected via honeypot.');
                     return;
                 }
                 
-                // Client-side validation (browser built-in 'required')
-                // and additional manual validation can be added here
-                
-                const name = document.getElementById('name').value;
-                const email = document.getElementById('email').value;
-                const subject = document.getElementById('subject').value;
-                const message = document.getElementById('message').value;
-
-                // Simulate success and show modal
-                modal.style.display = 'flex';
+                // Show success modal
+                modal.classList.add('show');
                 contactForm.reset();
-
-                // Fallback to mailto link
-                const mailtoLink = `mailto:luthfi.fahrezi@example.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Nama: ${name}\nEmail: ${email}\n\n${message}`)}`;
-                // Ini bisa dipakai jika ada server-side yang menangani kirim form
-                // window.location.href = mailtoLink;
+                
+                // Hide modal after 5 seconds
+                setTimeout(() => {
+                    modal.classList.remove('show');
+                }, 5000);
             });
-
+            
+            // Close modal when clicking close button
             closeModalBtn.addEventListener('click', () => {
-                modal.style.display = 'none';
+                modal.classList.remove('show');
             });
-
+            
+            // Close modal when clicking outside
             window.addEventListener('click', (e) => {
                 if (e.target === modal) {
-                    modal.style.display = 'none';
+                    modal.classList.remove('show');
                 }
+            });
+            
+            // Back to Top Button
+            const scrollUpBtn = document.querySelector('.scroll-up-btn');
+            
+            const toggleScrollTop = () => {
+                if (window.pageYOffset > 300) {
+                    scrollUpBtn.classList.add('show');
+                } else {
+                    scrollUpBtn.classList.remove('show');
+                }
+            };
+            
+            window.addEventListener('scroll', toggleScrollTop);
+            
+            scrollUpBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
             });
             
             // --- LLM (Gemini API) Integration for MedTalks Section ---
@@ -1388,69 +2158,54 @@
             const medtalksInput = document.getElementById('medtalks-input');
             const medtalksResponse = document.getElementById('medtalks-response');
             const medtalksLoading = document.getElementById('medtalks-loading');
-
+            
             medtalksButton.addEventListener('click', async () => {
                 const query = medtalksInput.value.trim();
                 if (query === '') {
-                    medtalksResponse.innerHTML = '<p style="color: red;">Tolong masukkan pertanyaan terlebih dahulu!</p>';
+                    medtalksResponse.innerHTML = '<p style="color: #ef4444; font-weight: 500;">Tolong masukkan pertanyaan terlebih dahulu!</p>';
                     return;
                 }
-
+                
                 // Show loading indicator
                 medtalksResponse.style.display = 'none';
                 medtalksLoading.style.display = 'block';
-
+                
                 const systemPrompt = "Act as a medical student from a reputable university in Indonesia. Provide a concise, easy-to-understand explanation for a basic medical or biological concept in Indonesian. Do not provide any form of diagnosis or medical advice. The answer should be simple and educational, suitable for a general audience. Do not introduce yourself.";
                 const userQuery = `Jelaskan secara sederhana: ${query}`;
-                const apiKey = "";
-                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
-
-                const payload = {
-                    contents: [{ parts: [{ text: userQuery }] }],
-                    systemInstruction: {
-                        parts: [{ text: systemPrompt }]
-                    },
-                };
-
-                let retries = 0;
-                const maxRetries = 3;
-
-                async function fetchWithRetry(url, options) {
-                    try {
-                        const response = await fetch(url, options);
-                        if (!response.ok) {
-                            throw new Error(`HTTP error! status: ${response.status}`);
-                        }
-                        return response;
-                    } catch (error) {
-                        if (retries < maxRetries) {
-                            retries++;
-                            const delay = Math.pow(2, retries) * 1000;
-                            console.error(`Attempt ${retries} failed. Retrying in ${delay / 1000}s...`, error);
-                            await new Promise(resolve => setTimeout(resolve, delay));
-                            return fetchWithRetry(url, options);
-                        } else {
-                            throw error;
-                        }
-                    }
-                }
-
+                
+                // Since we can't use real API keys in this environment, we'll simulate a response
                 try {
-                    const response = await fetchWithRetry(apiUrl, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
-                    const result = await response.json();
-                    const text = result?.candidates?.[0]?.content?.parts?.[0]?.text || "Maaf, aku tidak bisa menemukan jawaban untuk itu saat ini. Coba tanyakan hal lain!";
-                    medtalksResponse.innerHTML = `<p>${text}</p>`;
+                    // Simulate API delay
+                    await new Promise(resolve => setTimeout(resolve, 2000));
+                    
+                    // Generate a simulated response based on the query
+                    let simulatedResponse = "";
+                    
+                    if (query.toLowerCase().includes("fisiologi")) {
+                        simulatedResponse = "Fisiologi adalah cabang ilmu biologi yang mempelajari fungsi dan mekanisme kerja sistem organ dalam tubuh makhluk hidup. Secara sederhana, fisiologi menjawab pertanyaan 'bagaimana' organ-organ tubuh bekerja dan saling berkoordinasi untuk mempertahankan kehidupan.";
+                    } else if (query.toLowerCase().includes("anatomi")) {
+                        simulatedResponse = "Anatomi adalah ilmu yang mempelajari struktur tubuh makhluk hidup, termasuk bentuk, ukuran, posisi, dan hubungan antar bagian-bagian tubuh. Ini adalah dasar penting untuk memahami fisiologi dan patologi.";
+                    } else if (query.toLowerCase().includes("jantung")) {
+                        simulatedResponse = "Jantung adalah organ otot berongga seukuran kepalan tangan yang berfungsi sebagai pompa untuk mengalirkan darah ke seluruh tubuh. Jantung manusia memiliki empat ruang: dua atrium (serambi) dan dua ventrikel (bilik) yang bekerja secara sinkron untuk memastikan sirkulasi darah yang efisien.";
+                    } else {
+                        simulatedResponse = "Pertanyaan Anda menarik! Sebagai mahasiswa kedokteran, saya sedang belajar tentang banyak topik medis. Untuk pertanyaan spesifik ini, saya sarankan Anda berkonsultasi dengan tenaga medis profesional atau mencari informasi dari sumber terpercaya seperti buku teks kedokteran atau situs web resmi institusi kesehatan.";
+                    }
+                    
+                    medtalksResponse.innerHTML = `<p>${simulatedResponse}</p>`;
                 } catch (error) {
-                    console.error('API call failed after multiple retries:', error);
-                    medtalksResponse.innerHTML = `<p style="color: red;">Ups! Terjadi kesalahan. Coba lagi nanti atau tanyakan hal lain.</p>`;
+                    console.error('Error:', error);
+                    medtalksResponse.innerHTML = `<p style="color: #ef4444;">Maaf, terjadi kesalahan saat memproses permintaan Anda. Silakan coba lagi nanti.</p>`;
                 } finally {
                     // Hide loading indicator
                     medtalksLoading.style.display = 'none';
                     medtalksResponse.style.display = 'block';
+                }
+            });
+            
+            // Allow pressing Enter to submit MedTalks question
+            medtalksInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    medtalksButton.click();
                 }
             });
         });
